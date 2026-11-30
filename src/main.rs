@@ -2,11 +2,13 @@ use eframe::egui;
 
 fn main() -> Result<(), eframe::Error> {
     let options = eframe::NativeOptions {
-        transparent: true,
-        decorations: false,
-        initial_window_size: Some(egui::vec2(300.0, 300.0)),
-        ..Default::default()
-    };
+    viewport: egui::ViewportBuilder::default()
+        .with_transparent(true)
+        .with_decorations(false)
+        .with_inner_size([300.0, 300.0])
+        .with_always_on_top(), // 置顶在这里
+    ..Default::default()
+};
     eframe::run_native("cat_pet", options, Box::new(|_cc| Box::new(CatApp::default())))
 }
 
